@@ -91,14 +91,6 @@ type IrrigationConfigEntry = ConfigEntry[IrrigationData]
 
 
 @dataclass
-class IrrigationData:
-    """Irrigation data class."""
-
-    program: IrrigationProgram
-    zone_data: list[IrrigationZoneData]
-
-
-@dataclass
 class IrrigationZoneData:
     """Zone data class."""
 
@@ -174,6 +166,13 @@ class IrrigationProgram:
     water_source_pause: bool = False
     continue_on_unexpected_state: bool = False
     input_mode: str = "slider"  # slider|box
+
+@dataclass
+class IrrigationData:
+    """Irrigation data class."""
+
+    program: IrrigationProgram
+    zone_data: list[IrrigationZoneData]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

@@ -76,7 +76,6 @@ _LOGGER = logging.getLogger(__name__)
 class IrrigationFlowHandler(config_entries.ConfigFlow):
     """FLow handler."""
 
-    CONNECTION_CLASS = config_entries.CONN_CLASS_LOCAL_POLL
     VERSION = 9
 
     def __init__(self) -> None:
